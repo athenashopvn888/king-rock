@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import menu from "./delivery-menu.json";
 import ProductDetailsDrawer from "./ProductDetailsDrawer";
+import { parseCatalogPayload, type DeliveryProduct } from "../lib/deliveryCatalogParse";
 import { deliveryTierRanges, tierRangeText } from "../lib/tierPriceRanges";
 
 type Option = { key: string; label: string; price: number };
@@ -90,8 +91,10 @@ function ProductPricing({ product }: { product: Product }) {
   );
 }
 
-export default function Catalog() {
-  const [products, setProducts] = useState<Product[]>(bundledProducts);
+export default function Catalog({ initialProducts }: { initialProducts?: DeliveryProduct[] }) {
+  const [products, setProducts] = useState<Product[]>(
+    initialProducts && initialProducts.length > 0 ? initialProducts as Product[] : bundledProducts,
+  );
   const [activeTier, setActiveTier] = useState<TierFilter>("ALL");
   const [search, setSearch] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -99,12 +102,12 @@ export default function Catalog() {
   useEffect(() => {
     const controller = new AbortController();
     fetch(`https://milestone-1-demo.vercel.app/api/catalog?store=${store.id}`, { signal: controller.signal })
-      .then((response) => response.ok ? response.json() : Promise.reject())
-      .then((payload) => {
-        if (Array.isArray(payload.products) && payload.products.length >= 50
-          && payload.products.every((product: Product) => product.publicProductId && product.tier && Array.isArray(product.images))) {
-          setProducts(payload.products);
-        }
+      .then(async (response) => {
+        const text = await response.text();
+        let data: Record<string, unknown> | null = null;
+        try { data = JSON.parse(text) as Record<string, unknown>; } catch { data = null; }
+        const parsed = parseCatalogPayload(response.status, data, store.id);
+        if (parsed.state === "live") setProducts(parsed.products as Product[]);
       })
       .catch(() => {});
     return () => controller.abort();
@@ -146,7 +149,7 @@ export default function Catalog() {
         </section>
         <noscript>
           <ul>
-            {bundledProducts.map((product) => (
+            {products.map((product) => (
               <li key={product.publicProductId}>{product.name} — {product.tier}</li>
             ))}
           </ul>

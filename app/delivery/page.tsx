@@ -3,6 +3,9 @@ import DeliveryContent from "./DeliveryContent";
 import menu from "./delivery-menu.json";
 import NearMeFaq from "../components/NearMeFaq";
 import nearMeFaq from "../lib/nearMeFaq.json";
+import { getDeliveryCatalog } from "../lib/deliveryCatalog";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "King West Cannabis Delivery Menu — King Rock",
@@ -11,7 +14,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.kingrockcannabis.com/delivery" },
 };
 
-export default function DeliveryPage() {
+export default async function DeliveryPage() {
+  const catalog = await getDeliveryCatalog();
+  const initialProducts = catalog.state === "live" ? catalog.products : undefined;
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -52,7 +57,7 @@ export default function DeliveryPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
-      <DeliveryContent />
+      <DeliveryContent initialProducts={initialProducts} />
       <NearMeFaq id="delivery-near-me" q={nearMeFaq.delivery!.q} a={nearMeFaq.delivery!.a} />
     </>
   );
