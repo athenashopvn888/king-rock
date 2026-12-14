@@ -155,7 +155,7 @@ export default function HowToStoreAGlassPipePage() {
 
         <h2>Your other gear deserves a home too</h2>
         <p>
-          Glass is the fragile one, but it&apos;s not the only thing rattling around in the drawer. Give the grinder its own pouch. And if the grinder&apos;s gone missing, our guide on <Link href="/resources/how-to-break-up-weed-without-a-grinder">how to break up weed without a grinder</Link> has five kitchen fixes that won&apos;t touch your glass.
+          Glass is the fragile one, but it&apos;s not the only thing rattling around in the drawer. Give the grinder its own pouch. And if the grinder&apos;s gone missing, our guide on <Link href="/resources/how-to-break-up-weed-without-a-grinder">how to break up weed without a grinder</Link>{" "}has five kitchen fixes that won&apos;t touch your glass.
         </p>
 
         <h2>How to store a glass pipe: quick answers</h2>
