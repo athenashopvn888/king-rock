@@ -112,5 +112,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly",
     priority: 0.65,
   }];
-  return [...deliveryGuidePages, ...strainGuidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...seoPages, ...resourcePages, ...fleetArticlePages, ...landraceArticlePage, ...breakUpWeedArticlePage];
+  const storeGlassPipeArticlePage: MetadataRoute.Sitemap = [{
+    url: `${BASE}/resources/how-to-store-a-glass-pipe`,
+    lastModified: "2026-12-14",
+    changeFrequency: "weekly",
+    priority: 0.65,
+  }];
+  return [...deliveryGuidePages, ...strainGuidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...seoPages, ...resourcePages, ...fleetArticlePages, ...landraceArticlePage, ...breakUpWeedArticlePage, ...storeGlassPipeArticlePage];
 }
