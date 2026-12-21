@@ -9,7 +9,7 @@ import {
 } from "./cigDecision.ts";
 import { allFlowers, allItems, type ItemProduct } from "./products.ts";
 import { SHOW_CIGARETTES } from "./siteConfig.ts";
-import { getCigaretteDataset } from "./tvStock.js";
+import { getCigaretteDataset } from "./fullPos";
 
 export type CigaretteSnapshot = {
   web: CigaretteSurfaceDecision;
@@ -44,9 +44,9 @@ export async function readCigaretteFeed(): Promise<CigaretteSnapshot> {
     const cig = dataset?.cig ?? null;
     // Last-good cig stays on the dataset and still follows its saved tvOn.
     // A miss with no saved cig fails closed.
-    return snapshotFrom(cig, items.length ? items : allItems, live, !live && !cig);
+    return snapshotFrom(cig, items, live, !live && !cig);
   } catch {
-    return snapshotFrom(null, allItems, false, true);
+    return snapshotFrom(null, [], false, true);
   }
 }
 
