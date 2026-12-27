@@ -3,6 +3,7 @@ import Link from "next/link";
 import { GBPLandingPage } from "@/app/components/GBPLandingPage";
 import { gbpLocation } from "@/app/lib/gbp-location";
 import { STORE_NAP } from "@/app/lib/storeNap";
+import SixRedLeafTopBanner from "@/app/components/SixRedLeafTopBanner";
 
 const CITY_PATH = "/weed-dispensary-toronto";
 const CITY_CANONICAL = `${STORE_NAP.origin}${CITY_PATH}`;
@@ -105,6 +106,7 @@ function KingWestLibertyNotes() {
 export default function Page() {
   return (
     <>
+      <SixRedLeafTopBanner />
       <GBPLandingPage />
       <KingWestLibertyNotes />
     </>
