@@ -118,5 +118,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly",
     priority: 0.65,
   }];
-  return [...deliveryGuidePages, ...strainGuidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...seoPages, ...resourcePages, ...fleetArticlePages, ...landraceArticlePage, ...breakUpWeedArticlePage, ...storeGlassPipeArticlePage];
+  const moonrocksArticlePage: MetadataRoute.Sitemap = [{
+    url: `${BASE}/resources/what-are-moonrocks-weed`,
+    lastModified: "2026-12-27",
+    changeFrequency: "weekly",
+    priority: 0.65,
+  }];
+  return [...deliveryGuidePages, ...strainGuidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...seoPages, ...resourcePages, ...fleetArticlePages, ...landraceArticlePage, ...breakUpWeedArticlePage, ...storeGlassPipeArticlePage, ...moonrocksArticlePage];
 }
