@@ -89,6 +89,11 @@ export default function Footer() {
                 Native Cigarettes
               </Link>
               ) : null}
+              {showCigarettes ? (
+              <Link href="/native-cigarettes-king-west">
+                Native Cigarettes King West
+              </Link>
+              ) : null}
               <Link href="/info/nicotine-vapes-king-west">Nicotine Vapes King West</Link>
               <Link href="/info/weed-store-near-liberty-village">
                 Liberty Village Weed Store
