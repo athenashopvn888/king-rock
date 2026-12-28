@@ -380,6 +380,16 @@ export default function HomePageClient({ initialFlowers, contentBanners }: { ini
                   <span className={styles.pillarCardLink}>Open page</span>
                 </Link>
               ))}
+              {showCigarettes ? (
+                <Link href="/native-cigarettes-king-west" className={styles.pillarCard}>
+                  <span className={styles.pillarCode}>NS</span>
+                  <h3 className={styles.pillarCardTitle}>Native Smokes King West</h3>
+                  <p className={styles.pillarCardText}>
+                    Sealed packs and cartons at {STORE_NAP.streetAddress} for King West and Liberty Village. {STORE_NAP.ageLine}.
+                  </p>
+                  <span className={styles.pillarCardLink}>Open page</span>
+                </Link>
+              ) : null}
             </div>
           </div>
         </div>
